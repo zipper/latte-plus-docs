@@ -118,6 +118,26 @@ Asset support is described where it is configured and where it is reported: see
 section of your NEON configuration, and [inspections](./features/inspections.html) for
 what it reports when a path, a mapper or an optional marker is wrong.
 
+## Tag arguments
+
+Latte and Nette now ask for a comma between the first argument of a tag and the
+arguments after it. The rows below were measured against another Latte plugin in a
+project where its inspections were running; what Latte+ reports and why is described
+under [inspections](./features/inspections.html#tag-arguments).
+
+| The comma before tag arguments | Latte+ | Another Latte plugin |
+|---|:---:|:---:|
+| **Deprecated form** – `{control poll 1}`, `{form signIn class: 'ajax'}` | ✅ warning, quick fix | ❌ not reported |
+| **Recommended comma** – `{link}`, `n:href`, `{include 'part.latte' id: 1}`, after `with blocks` | ✅ weak warning, quick fix | ❌ not reported |
+| **Missing comma that changes the meaning** – `{control cart:small -1}`, `{include 'part.latte' -1}`, `{layout 'part.latte' -5}`, `{link Product:detail +1}`, `{link change! +1}` | ✅ error or warning | ❌ not reported[^blockfile] |
+| **`{layout}` arguments without the comma** (do not compile from Latte 3.1.5) and **arguments after `{layout none}`** | ✅ error, as in Latte | ❌ not reported or another error[^layoutnone] |
+| **Arguments in `{formContext}` / `{form scope …}`** (do not compile on nette/forms 3.3) | ✅ error | ❌ not reported |
+| Valid forms – `{layout '@layout.latte', title: 1}`, `{form signIn, class: 'ajax'}`, `{include 'part.latte' with blocks}` | ✅ accepted | ✅ accepted |
+| **`{form detached signIn}`** | ✅ accepted | ❌ `detached` reported as an unknown component |
+
+[^blockfile]: In `{include block 'x' -1}` and `{include file 'x' -1}` an unrelated error is reported instead: `block` / `file` is read as the name of a block.
+[^layoutnone]: On `{layout none, …}` the plugin measured reports `none` as a file it cannot resolve.
+
 ## Migrating from another plugin
 
 Latte+ registers the `.latte` file type, so **disable or uninstall any other Latte
