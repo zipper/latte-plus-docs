@@ -62,6 +62,23 @@ Paired tags and large blocks can be collapsed. Folding regions follow the Latte
 structure, not just brace counting, and a collapsed block keeps its opening tag visible
 so you still know what you folded away.
 
+- **Tags** fold like HTML elements: the first line of the opening tag and its closing
+  `}` stay visible, as in `{if $a...}` or `{embed 'item.latte',...}`. Besides the usual
+  paired tags this covers `{ifset}`, `{ifchanged}` and – when they have their end
+  tag – `{first}`, `{last}` and `{sep}`.
+- **Branches** of a tag with more than one branch fold one by one, so `{else}` and
+  the end tag stay in sight: `{if}`/`{elseif}`/`{else}`, `{ifset}`/`{elseifset}`,
+  `{foreach}…{else}`, `{try}…{else}`, `{ifchanged}…{else}`,
+  `{first}`/`{last}`/`{sep}…{else}` and `{switch}` with `{case}`/`{default}`. Press
+  **Collapse** (`Ctrl+-`) once to fold the branch at the caret, and again to fold the
+  whole tag.
+- **Arrays and calls** – a multi-line `[...]` folds anywhere in a Latte expression,
+  including tag arguments, `{var}`, `{parameters}` and the body of custom tags.
+  Multi-line arguments of a function, method or `new` call, and the parameter lists of
+  `function (…)`, `use (…)` and `fn(…)`, fold to `(...)`.
+- **Comments** keep their first line and closing delimiter: `{* first line...*}` and
+  `<!-- first line...-->`.
+
 ![A collapsed foreach block showing its opening tag as the placeholder]({{ '/assets/img/screens/S04-code-folding.png' | relative_url }})
 
 ## Structure view & breadcrumbs
