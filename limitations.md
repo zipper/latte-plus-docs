@@ -29,13 +29,6 @@ list is kept honest on purpose – if you hit something not listed here, please
   belongs to the whole tag, not to that argument.
 - **Indenting a body when you close it** stops at elements over 300 lines and files
   over 30 000 characters, to keep typing fast.
-- **Collapse with two folds on one line** – when two foldable regions start on the
-  same line (an `{if}` with branches, `Foo::bar([`), Collapse (`Ctrl+-`) only looks at
-  the regions around the caret, so a caret in the indentation before such a line folds
-  the enclosing region instead.
-- **An HTML element crossing a branch** – a `<div>` opened in `{if}` and closed in
-  `{else}` does not fold. The editor refuses crossing regions, and the Latte branches
-  take precedence.
 
 ## Syntax edge cases
 
