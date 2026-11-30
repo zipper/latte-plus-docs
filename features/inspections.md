@@ -69,6 +69,38 @@ keyboard.
   value. Everywhere Latte is happy – `n:translate` on its own, `n:first="3"`, a bare
   `n:nonce` – nothing is reported.
 
+## Tag arguments
+
+Latte and Nette now ask for a comma between the first argument of a tag – a component,
+a form, a link destination, a template – and the arguments after it. How a missing
+comma is reported depends on what it does in your project, judged by the
+[installed versions](../configuration/latte-version.html#nette-package-versions):
+
+- **Deprecated** – `{control poll 1}` gets a warning on nette/application 3.3.1 and
+  later, and `{form signIn class: 'ajax'}` on nette/forms 3.3.0 and later, the releases
+  that deprecate the comma-less form. A quick fix inserts the comma. Where the version
+  cannot be read, nothing is reported.
+- **Recommended** – in `{link}`, `{plink}`, `n:href`, `{include}`, `{import}`,
+  `{embed}` and `{sandbox}` the comma is not required, so a missing one is a weak
+  warning with the same quick fix. That includes the comma after `with blocks` in
+  `{include 'part.latte' with blocks id: 1}`.
+- **The meaning changes** – where Latte 3 reads the argument as part of the target, the
+  template does something else than it says. When it fails, it is an error with the
+  quick fix: `{control cart:small -1}` calls the method `'small' - 1`, and
+  `{include 'part.latte' -1}` or `{link Product:detail +1}` do not compile. When the
+  template still runs with another meaning, it is a warning without a fix:
+  `{link change! +1}` links to the action instead of the signal.
+- **`{layout}` / `{extends}` arguments** – `{layout '@layout.latte', title: 'Home'}`
+  needs Latte 3.1.5 or later, so on an older Latte the arguments are an error. A missing
+  comma there and arguments after `{layout none}` are errors, as in Latte.
+- **Arguments where nette/forms refuses them** – `{form scope …}` and `{formContext}`
+  take no arguments on nette/forms 3.3.0 and later, so any are an error.
+- **`with blocks` where Latte refuses it** – behind a comma or behind a block name.
+  `{include 'part.latte' with blocks}` itself is valid and stays quiet.
+
+A broken `{layout}` tag is reported on its own, without turning the rest of the
+template into one error.
+
 ## Variables & types
 
 - **Undefined Latte variable** – a `$x` that resolves nowhere: no local declaration, no

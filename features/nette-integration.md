@@ -186,9 +186,11 @@ an owner instead; see [known limitations]({{ '/limitations.html' | relative_url 
 ## `{form}` and form fields
 
 Form tags, field names, containers and the owning form are recognized, so field
-references are validated and navigable. Inside a `{form}`, `{input }` completes the
-fields the form factory builds, each with the method that created it – and PHP classes
-alongside them, because a field name may be a constant.
+references are validated and navigable. `{form}` takes attributes for the `<form>`
+element after the name (`{form signIn, class: 'ajax'}`), and the `{form scope …}` and
+`{form detached …}` modes of nette/forms 3.3 are recognized. Inside a `{form}`,
+`{input }` completes the fields the form factory builds, each with the method that
+created it – and PHP classes alongside them, because a field name may be a constant.
 
 An unknown form, an unknown field and a render method that does not exist are reported
 rather than passed over, and the same check runs on `<form n:name="…">` and
@@ -230,3 +232,8 @@ template yet.
 The layout/`{extends}` hierarchy is understood, so blocks defined in a child template
 resolve against the parent, and `{include}` / `{embed}` targets are navigable across
 the project (see [Navigation & refactoring](./navigation-refactoring.html)).
+
+`{layout}` and `{extends}` take arguments from Latte 3.1.5 on
+(`{layout '@layout.latte', title: 'Home'}`), and `{include 'part.latte' with blocks}`
+is read as Latte reads it. How a missing comma before the arguments of these tags is
+reported is described under [inspections](./inspections.html#tag-arguments).

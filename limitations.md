@@ -67,6 +67,12 @@ list is kept honest on purpose – if you hit something not listed here, please
   although Latte 2 and 3 both compile them. The glued variable on its own
   (`{control items-$id}`) is read the way Latte reads it; in these two shapes the
   method and the arguments are not checked at all.
+- **A missing comma in `{input}` and `{label}` is not reported yet.** nette/forms is
+  going to deprecate `{input name class: 'x'}` the way it did `{form}`, but no release
+  does so yet, so Latte+ waits for one.
+- **The `{form scope …}` and `{form detached …}` modes are recognized on every
+  nette/forms version**, although they came with 3.3.0. On an older nette/forms,
+  `{form detached signIn}` fails to compile and Latte+ does not report it.
 
 ## Type inference & hints
 

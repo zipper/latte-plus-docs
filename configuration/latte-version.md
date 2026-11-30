@@ -29,6 +29,23 @@ stays unknown until you choose it by hand.
 A change to a composer file is picked up as soon as it lands on disk, also when it
 comes from outside the IDE – after `composer update` in a terminal, for instance.
 
+## Nette package versions
+
+Some checks hinge on a single release rather than on the major version: arguments of
+`{layout}` / `{extends}` need Latte 3.1.5, nette/application 3.3.1 deprecates
+`{control}` arguments without a comma, nette/forms 3.3.0 does the same for `{form}`
+(see [tag arguments](../features/inspections.html#tag-arguments)). For these, Latte+
+reads the release of `latte/latte`, `nette/application` and `nette/forms` from the same
+composer files:
+
+- `composer.lock` gives the installed release exactly.
+- Without a lock, the lowest release the `composer.json` constraint allows is used –
+  `^3.3` counts as 3.3.0. Every later release keeps the same rule, so a check reports
+  only when even that lowest release is new enough.
+- A lock that names a pre-release or a development branch, a constraint whose lowest
+  release lies below the boundary, and several composer files that disagree all leave
+  the release unknown, and the checks that depend on it stay silent.
+
 ## Choosing the version by hand
 
 **Settings → Languages & Frameworks → Latte+ → Latte runtime** has a **Latte version**
